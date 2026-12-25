@@ -47,7 +47,7 @@ function split(text){
 /* ---- axtarış açar sözləri (fold olunmuş) ---- */
 const K={
  novu:{w:/muqavile\p{L}*\s*(?:№|n[o:]|nomre)|muqavilesi|№\s*\S*\d|договор\s*(?:№|n)|договор (?:поставки|купли|оказания|подряда|аренды)|(?:contract|agreement)\s*(?:№|no|n[:o])|^(?:договор|contract|agreement|muqavile)/u,first:12},
- terefler:{w:/voen|инн|\btin\b|tax id|bir terefden|diger terefden|с одной стороны|с другой стороны|в лице|represented by|on the one (?:hand|part)|direktor\p{L}* .{0,60}(?:sexsinde|terefinden)|sexsinde|bundan sonra|именуем|hereinafter/u,h:/terefler\p{L}* (?:huquqi|unvan|rekvizit)|rekvizit|реквизит|адреса|details of the parties/u},
+ terefler:{w:/voen|инн|\btin\b|tax id|bir terefden|diger terefden|с одной стороны|с другой стороны|в лице|represented by|on the one (?:hand|part)|direktor\p{L}* .{0,60}(?:sexsinde|terefinden)|sexsinde|bundan sonra|именуем|hereinafter|by and between|между.{0,20}и\b|и\s*,?\s*(?:действующ|в дальнейшем)|collectively\p{L}* (?:known|referred to) as|\bthe buyer\s*:|\bthe seller\s*:|\bthe (?:supplier|customer|contractor|lessor|lessee)\s*:/u,h:/terefler\p{L}* (?:huquqi|unvan|rekvizit)|rekvizit|реквизит|адреса|details of the parties/u},
  predmet:{w:/muqavilenin predmet|predmeti|предмет договора|является (?:поставка|оказание)|обязуется (?:поставить|передать|оказать)|subject (?:of|matter)|shall (?:supply|deliver|provide)|ohdesine goturur|oh?delik goturur|satir.{0,40}alir/u,h:/predmet|предмет|subject/u},
  mebleg:{w:/umumi (?:mebleg|deyer)|muqavilenin (?:mebleg|deyer|qiymet)|meblegi|общая (?:сумма|стоимость)|сумма договора|цена договора|total (?:amount|price|value)|contract (?:price|value|amount)|edv|ндс|\bvat\b/u,h:/mebleg|qiymet|deyer|стоимость|цена|сумма|price|value/u,amt:1},
  odenis:{w:/oden(?:is|il)|avans|qabaqcadan|bank gun|koc?ur(?:me|ul)|оплат|платеж|аванс|предоплат|банковских дн|payment|prepay|advance|\bpaid\b|payable|due date|bank(?:ing)? days/u,h:/oden|hesablasma|оплат|расчет|платеж|payment/u},
@@ -65,11 +65,11 @@ const K={
  edv:{w:/\bedv|\bндс|\bvat\b|elave deyer vergisi/u},
  bank:{w:/iban|swift|\bbik\b|бик|bank\p{L}* (?:adi|rekvizit|kod)|banki?:|hesablasma hesab|\bh\/h|\bm\/h|muxbir hesab|р\/с|к\/с|расчетный счет|bank name|account (?:no|number)|beneficiary bank|az\d{2}[a-z]{4}/u},
  istinad:{w:/(?:muqavile|sifaris|договор|контракт|заказ|contract|agreement|order|\bpo\b)\p{L}*.{0,25}(?:№|n[o:.]|nomre|#|\d{2}[.\/]\d{2}[.\/]\d{4})|(?:№|nomreli).{0,25}(?:muqavile|договор|контракт)/u},
- deyisiklik:{w:/deyisiklik|deyisdiril|asagidaki (?:kimi|redaksiya)|redaksiyada|elave edil|legv edil|evez(?:ine| edil)|изменени|изложить|в следующей редакции|дополнить|заменить|исключить|amend|replaced? (?:by|with)|shall read|deleted|added/u},
+ deyisiklik:{w:/deyisiklik|deyisdiril|asagidaki (?:kimi|redaksiya)|redaksiyada|elave edil|legv edil|evez(?:ine| edil)|muddetini uzad|изменени|изложить|в следующей редакции|дополнить|заменить|исключить|продл\p{L}* .{0,20}срок|amend|replaced? (?:by|with)|shall read|deleted|added|extend\p{L}* .{0,30}(?:the )?(?:original )?(?:contract|agreement|term)|additional period/u},
  y_mebleg:{w:/mebleg|qiymet|deyer|сумм|стоимост|цен[аыу]|amount|price|value/u,amt:1,need:/\d/},
  y_muddet:{w:/muddet|uzadil|tarixinedek|tarixine qeder|срок|продлить|до \d|term|extend|until/u,need:/\d/},
  diger:{w:/diger sertler|qalan (?:sert|bend)|deyismez|остальн\p{L}* (?:услови|пункт)|без изменени|other terms|remain\p{L}* (?:unchanged|in full force|in force)|ayrilmaz (?:hisse|terkib)|неотъемлем|integral part/u},
- imza:{w:/imzala\p{L}*|quvveye min|\btarix|подписан|вступает в силу|\bдата\b|signed|effective|\bdate\b/u,need:/\d{4}|_{3}/}
+ imza:{w:/imzala\p{L}*|quvveye min|\btarix|подписан|вступает в силу|\bдата\b|signed|signature|\bdated\b|effective|\bdate\b/u,need:/\d{4}|_{3}/}
 };
 /* [ad, axtarış, vacibdir] */
 const DOCS={

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Sənəd oxuyan",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "description": "Müqavilə, invoys, əlavə razılaşma və spesifikasiyanı internetsiz oxuyur, rus və ingilis dilindən tərcümə edir.",
   "minimum_chrome_version": "116",
   "icons": {
