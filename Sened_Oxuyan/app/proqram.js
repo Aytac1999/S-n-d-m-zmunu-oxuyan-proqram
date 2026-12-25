@@ -78,6 +78,19 @@ const DOCS={
  elave:[["Hansı müqaviləyə əlavədir","istinad",1],["Tərəflər, imzalayanlar","terefler",1],["Nə dəyişdirilir","deyisiklik",1],["Yeni məbləğ","y_mebleg",0],["Yeni müddət / tarix","y_muddet",0],["Ödəniş şərtləri","odenis",0],["Digər şərtlər","diger",0],["İmza və qüvvəyə minmə","imza",1],["Cərimə / peniya","cerime",0],["Mübahisələrin həlli","mubahise",0]],
  spesifikasiya:[["Hansı müqaviləyə aiddir","istinad",1],["Tərəflər","terefler",1],["Mallar, miqdar, qiymət","mallar",1],["Ümumi məbləğ","cemi",1],["ƏDV","edv",1],["Ödəniş şərtləri","odenis",1],["Çatdırılma / təhvil","tehvil",1],["İmza tarixi","imza",1],["Cərimə / peniya","cerime",0],["Mübahisələrin həlli","mubahise",0]]
 };
+/* ---- sənəd növünü özü tanısın ---- */
+const LBL={muqavile:"Müqavilə",invoys:"İnvoys",elave:"Əlavə razılaşma",spesifikasiya:"Spesifikasiya"};
+function guessType(text){
+  const f=fold(text.slice(0,3000)),s={muqavile:0,invoys:0,elave:0,spesifikasiya:0};
+  const hit=(t,re,w)=>{const m=f.match(re);if(m)s[t]+=w*Math.min(3,m.length)};
+  hit("elave",/elave razilasma\p{L}*|elave n-?li razilasma|additional agreement|amendment (?:no|№|to)|extension agreement|дополнительн\p{L}* соглашени/gu,6);
+  hit("spesifikasiya",/spesifikasiya\p{L}*(?! yoxdur)|спецификаци\p{L}*|specification (?:no|№|to|of)/gu,6);
+  hit("invoys",/hesab-faktur\p{L}*|счет-фактур\p{L}*|счет фактур\p{L}*|\binvoice\b|инвойс\p{L}*|\be-?qaime\b|elektron qaime/gu,6);
+  hit("muqavile",/muqavile\p{L}* №|muqavilesi\p{L}*|договор №|договора?\b|\bsales contract\b|\bpurchase contract\b|\bagreement\b(?! shall)/gu,3);
+  hit("invoys",/\bqty\b|\bunit price\b|miqdar.{0,15}qiymet|количеств\p{L}* .{0,15}цен/gu,2);
+  if(/ \| /.test(f)&&(f.match(/ \| /g)||[]).length>=3){s.invoys+=1;s.spesifikasiya+=1}
+  let best=null,mx=0;for(const k in s)if(s[k]>mx){mx=s[k];best=k}
+  return best}
 const AMT=new RegExp(`(?:(\\$|€|₼|£|\\busd|\\beur|\\bazn)\\s?(${N}))|(?<![\\d.,])(${N})(\\s*\\([^)]{3,160}\\))?\\s*(${CUR})(?!\\p{L})`,"giu");
 const amounts=s=>[...fold(s).matchAll(AMT)].map(m=>({v:num(m[2]||m[3]),i:m.index,s:s.slice(m.index,m.index+m[0].length)}));
 /* cədvəl sətri: miqdar × qiymət = məbləğ */
@@ -304,7 +317,7 @@ $("go").onclick=async()=>{
   try{let t=ps;const n=[];let s=0;for(const f of fs){say("Fayl oxunur…");const r=await read(f);t+="\n\n"+r.t;s=s||r.scan}
     if(!t.trim())throw{user:"Faylda mətn tapılmadı."};
     if(s)n.push("Skan oxunuşunda səhv ola bilər: məbləğ, tarix və VÖEN-i əslindən yoxlayın.");
-    await render(t,n);last={t,n};say("Hazırdır. Bəndləri sənədin özündən də yoxlayın.")
+    const gt=guessType(t);if(gt&&gt!==type){n.unshift("Sənəd növü avtomatik tanındı: "+LBL[gt]+". Başqa cür istəyirsinizsə, yuxarıdan tabı dəyişin.");tab(gt)}await render(t,n);last={t,n};say("Hazırdır. Bəndləri sənədin özündən də yoxlayın.")
   }catch(e){console.error(e);say(e.user||"Alınmadı. Faylın açıldığını yoxlayıb yenidən cəhd edin.")}
   $("go").disabled=false;$("stop").hidden=true};
 $("stop").onclick=async()=>{stop=true;say("Dayandırılır…")};
