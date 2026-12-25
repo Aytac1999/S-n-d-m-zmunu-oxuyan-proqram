@@ -6,5 +6,6 @@ SƏNƏD OXUYAN - quraşdırma (bir dəfə)
 4. "Load unpacked" düyməsini basın və "Sened_Oxuyan" qovluğunu seçin.
 5. Chrome-un yuxarısında pazl ikonasını basın, "Sənəd oxuyan"ın yanındakı sancağı basın.
 
-İstifadə: yaşıl ikonaya klikləyin, pəncərə açılacaq. İnternet lazım deyil.
+İstifadə: yaşıl ikonaya klikləyin. İlk açılışda proqram sizə 12 simvolluq kod göstərəcək, onu proqramı verən şəxsə göndərin.
+İcazə veriləndən sonra proqram internetsiz də işləyir.
 Məbləğ, tarix və VÖEN-i həmişə sənədin əslindən yoxlayın.

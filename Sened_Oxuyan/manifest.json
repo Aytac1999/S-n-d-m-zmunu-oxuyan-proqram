@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Sənəd oxuyan",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Müqavilə, invoys, əlavə razılaşma və spesifikasiyanı internetsiz oxuyur, rus və ingilis dilindən tərcümə edir.",
   "minimum_chrome_version": "116",
   "icons": {
@@ -26,6 +26,7 @@
   "permissions": [
     "storage"
   ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAse1NXC5XLiseGUEWeV2pvMkzJpjyFiFIYSHbPoRoGZmiZUW8shw0q+ZHvKVT5gCR00Iie69GQi/rkKLRkYjjSf5NDKs6bGjWcFpUqqSP8+Q4w1xQkK0z+/Dpv5+qyi34IFSSWOmLljHpeJ/WosTIiBPhGxpr8Al3lBXaXwLJkB4b7pVL/yTy1YpxiP0K8MSg9Yrx5ePu6aXv8yytUvGryJA1rh0pDGg/Ak8QNTRn2+nxfRTu8Wf/7QlrKWH6JDmVLG4wF1RvxBT6D2BMo1ulqwMkwYBQgtxUbrI/jW1QKl2mgxDrsO9Fe/Ebom8siam032/KYsvkjps83BFgI3EdgwIDAQAB",
   "host_permissions": [
     "https://raw.githubusercontent.com/Aytac1999/S-n-d-m-zmunu-oxuyan-proqram/*"
   ],

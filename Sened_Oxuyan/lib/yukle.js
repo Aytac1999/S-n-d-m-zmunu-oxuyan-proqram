@@ -3,7 +3,7 @@ const wait={};let n=0;
 const ask=p=>new Promise((a,b)=>{wait[++n]=[a,b];parent.postMessage({id:n,yol:p},"*")});
 const url=async p=>URL.createObjectURL(new Blob([await ask(p)],{type:"text/javascript"}));
 let ou=null;
-window.HOST={bytes:ask,ocrURL:()=>ou=ou||url("lib/oxuyucu.js"),trWorker:async()=>{const w=new Worker(await url("lib/tercume.js")),d=new TextDecoder();
+window.QABIQ=2;window.HOST={bytes:ask,ocrURL:()=>ou=ou||url("lib/oxuyucu.js"),trWorker:async()=>{const w=new Worker(await url("lib/tercume.js")),d=new TextDecoder();
   w.postMessage({boot:{wasm:await ask("lib/bergamot-translator-worker.wasm"),glue:d.decode(await ask("lib/bergamot-translator-worker.js"))}});return w}};
 addEventListener("message",e=>{if(e.source!==parent)return;const m=e.data;
   if(m.id){const w=wait[m.id];delete wait[m.id];m.data?w[0](m.data):w[1](Error("fayl tapılmadı"));return}

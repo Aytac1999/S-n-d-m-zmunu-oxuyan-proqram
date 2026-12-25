@@ -1,3 +1,4 @@
+if(!window.QABIQ){document.body.innerHTML="<main><div class=box><h2>Proqramı yenidən endirin</h2><p>Bu versiya üçün proqramı bir dəfə yenidən qurmaq lazımdır: github.com/Aytac1999/S-n-d-m-zmunu-oxuyan-proqram səhifəsində Code, sonra Download ZIP. Quraşdırma addımları həmin səhifədədir.</p></div></main>";throw Error("köhnə qabıq")}
 const $=i=>document.getElementById(i);
 /* ---- mətn köməkçiləri ---- */
 const FM={"İ":"i","I":"i","ı":"i","ə":"e","Ə":"e","ö":"o","Ö":"o","ü":"u","Ü":"u","ş":"s","Ş":"s","ç":"c","Ç":"c","ğ":"g","Ğ":"g","ё":"е","Ё":"е","’":"'","\u00a0":" ","\u202f":" ","–":"-","—":"-"};
