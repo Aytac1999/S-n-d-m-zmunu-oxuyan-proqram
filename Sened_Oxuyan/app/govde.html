@@ -1,0 +1,17 @@
+<main>
+<div class="bar"><img src="ikon/48.png" alt=""><h1>Sənəd oxuyan</h1></div>
+<div class="tabs" role="tablist" aria-label="Sənəd növü">
+<button class="tab" role="tab" data-t="muqavile">Müqavilə</button>
+<button class="tab" role="tab" data-t="invoys">İnvoys</button>
+<button class="tab" role="tab" data-t="elave">Əlavə razılaşma</button>
+<button class="tab" role="tab" data-t="spesifikasiya">Spesifikasiya</button>
+</div>
+<div class="box">
+<input type="file" id="file" aria-label="Fayl" multiple accept=".docx,.pdf,.txt,.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+<textarea id="txt" aria-label="Sənəd mətni" placeholder="Faylı bura atın və ya mətni yapışdırın"></textarea>
+<p><button id="go">Oxu</button><button id="stop" class="s" hidden>Dayandır</button></p>
+<p id="st" role="status"></p>
+</div>
+<div id="out"></div>
+<p><button id="copy" class="s" hidden>Nəticəni kopyala</button></p>
+</main>

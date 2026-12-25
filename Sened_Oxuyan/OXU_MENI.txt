@@ -1,0 +1,10 @@
+SƏNƏD OXUYAN - quraşdırma (bir dəfə)
+
+1. Zip-i açın (sağ klik - Extract All). "Sened_Oxuyan" qovluğunu daimi yerə qoyun, məsələn Sənədlər. Sonra onu silməyin və yerini dəyişməyin.
+2. Chrome-da ünvan yerinə yazın: chrome://extensions
+3. Sağ yuxarıda "Developer mode" (Tərtibatçı rejimi) düyməsini yandırın.
+4. "Load unpacked" düyməsini basın və "Sened_Oxuyan" qovluğunu seçin.
+5. Chrome-un yuxarısında pazl ikonasını basın, "Sənəd oxuyan"ın yanındakı sancağı basın.
+
+İstifadə: yaşıl ikonaya klikləyin, pəncərə açılacaq. İnternet lazım deyil.
+Məbləğ, tarix və VÖEN-i həmişə sənədin əslindən yoxlayın.

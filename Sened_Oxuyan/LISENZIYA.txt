@@ -1,0 +1,2 @@
+Tərcümə modelləri və mühərriki: Mozilla Firefox Translations / Bergamot, MPL 2.0 (https://github.com/mozilla/translations), dəyişdirilməyib.
+Tesseract.js, pdf.js: Apache 2.0. Mammoth: BSD-2-Clause.
