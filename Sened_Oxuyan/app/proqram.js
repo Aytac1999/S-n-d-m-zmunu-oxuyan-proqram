@@ -86,7 +86,7 @@ function guessType(text){
   hit("elave",/elave razilasma\p{L}*|elave n-?li razilasma|additional agreement|amendment (?:no|№|to)|extension agreement|дополнительн\p{L}* соглашени/gu,6);
   hit("spesifikasiya",/spesifikasiya\p{L}*(?! yoxdur)|спецификаци\p{L}*|specification (?:no|№|to|of)/gu,6);
   hit("invoys",/hesab-faktur\p{L}*|счет-фактур\p{L}*|счет фактур\p{L}*|\binvoice\b|инвойс\p{L}*|\be-?qaime\b|elektron qaime/gu,6);
-  hit("muqavile",/muqavile\p{L}* №|muqavilesi\p{L}*|договор №|договора?\b|\bsales contract\b|\bpurchase contract\b|\bagreement\b(?! shall)/gu,3);
+  hit("muqavile",/muqavile\p{L}* №|muqavilesi\p{L}*|договор №|\bdogovor\b|\bsales contract\b|\bpurchase contract\b|\bservice contract\b/gu,4);
   hit("invoys",/\bqty\b|\bunit price\b|miqdar.{0,15}qiymet|количеств\p{L}* .{0,15}цен/gu,2);
   if(/ \| /.test(f)&&(f.match(/ \| /g)||[]).length>=3){s.invoys+=1;s.spesifikasiya+=1}
   let best=null,mx=0;for(const k in s)if(s[k]>mx){mx=s[k];best=k}
@@ -125,6 +125,13 @@ function find(cl,key){
 function analyse(text,type){
   const cl=split(text),F=fold(text),risk=[],miss=[],q=c=>"«"+(c.t.length>170?c.t.slice(0,170)+"…":c.t)+"»";
   const fields=DOCS[type].map(([l,k,must])=>{const v=find(cl,k);if(!v.length&&must)miss.push(l+": sənəddə tapılmadı");return[l,v]});
+  if(type==="elave"){
+    const tags=[];
+    if(fields.find(x=>x[0].startsWith("Yeni müddət"))?.[1].length||/uzad\p{L}*|\bextend\p{L}*|additional period|прод\p{L}* срок|срок действия/u.test(F))tags.push("müddətin dəyişdirilməsi/uzadılması");
+    if(fields.find(x=>x[0].startsWith("Yeni məbləğ"))?.[1].length||/qiymet\p{L}* .{0,15}dəyi\p{L}*|mebleg\p{L}* .{0,15}dəyi\p{L}*|цен\p{L}* измен\p{L}*|сумм\p{L}* измен\p{L}*|price (?:change|increase|adjust)/u.test(F))tags.push("məbləğin/qiymətin dəyişdirilməsi");
+    if(fields.find(x=>x[0].startsWith("Ödəniş"))?.[1].length)tags.push("ödəniş şərtlərinin dəyişdirilməsi");
+    if(/rekvizit\p{L}*|реквизит\p{L}*|bank hesab\p{L}* (?:dəyi|yeni)|hesab nomresi\p{L}* dəyi\p{L}*|change\p{L}* of (?:bank )?details/u.test(F))tags.push("rekvizitlərin dəyişdirilməsi");
+    if(tags.length)fields.unshift(["Məqsəd",[uniq(tags).join(", ")]])}
   /* boş yerlər */
   const blanks=cl.filter(c=>/_{3,}|\.{6,}|…{2,}|\[\s*\]|«\s*»\s*_|\bxx+\b/iu.test(c.t));
   blanks.slice(0,12).forEach(c=>miss.push("Boş yer: "+q(c)));if(blanks.length>12)miss.push(`Daha ${blanks.length-12} boş yer var`);
